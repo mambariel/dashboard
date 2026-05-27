@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Executivo SISP</title>
+  <style>
+    :root {
+      --bg: #1800ad;
+      --card: rgba(255, 255, 255, .10);
+      --card2: rgba(0, 0, 0, .20);
+      --border: rgba(255, 255, 255, .14);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, .68);
+      --green: #a7f3d0;
+      --lime: #e9ffd8;
+      --dark: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 70px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 330px;
+      border-radius: 38px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 28px 80px rgba(0,0,0,.25);
+      margin-bottom: 36px;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(24,0,173,.94), rgba(24,0,173,.45), rgba(0,0,0,.2));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 46px;
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.82);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(42px, 7vw, 78px);
+      letter-spacing: -3px;
+      line-height: .95;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -2px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 800px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 18px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-weight: 800;
+      background: #fff;
+      color: var(--bg);
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: .92; }
+    .btn.green { background: var(--green); color: var(--dark); }
+    .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid var(--border); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat, .glass {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 26px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat { padding: 22px; }
+    .stat small { display: block; color: var(--muted); margin-top: 7px; }
+    .stat strong { display: block; font-size: 34px; }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filterbox, form.box {
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 26px;
+    }
+
+    .filterbox {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      color: #fff;
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: none;
+      font: inherit;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.45); }
+    option { color: #111; }
+
+    .form-title {
+      font-weight: 800;
+      color: rgba(255,255,255,.82);
+      margin-bottom: 10px;
+    }
+
+    .inline-form {
+      display: grid;
+      grid-template-columns: 1fr 150px auto;
+      gap: 10px;
+    }
+
+    .progress {
+      height: 15px;
+      background: rgba(255,255,255,.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 0 42px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: .25s;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 70px;
+    }
+
+    .stage {
+      padding: 14px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      min-height: 240px;
+    }
+
+    .stage-header {
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .stage-header small { opacity: .75; font-weight: 800; text-transform: uppercase; }
+    .stage-header h3 { margin: 4px 0 0; font-size: 20px; }
+
+    .c1 { background: #475569; } .c2 { background: #2563eb; } .c3 { background: #7c3aed; }
+    .c4 { background: #c026d3; } .c5 { background: #f59e0b; } .c6 { background: #059669; }
+
+    .badge {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      background: rgba(255,255,255,.10);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    .partner {
+      background: var(--lime);
+      color: #111827;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      cursor: grab;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .partner:active { cursor: grabbing; }
+
+    .section { margin-bottom: 70px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .signed-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .signed-card {
+      padding: 14px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-align: center;
+      transition: .2s;
+    }
+
+    .signed-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.15); }
+
+    .logo-box {
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      color: #111827;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-weight: 900;
+      overflow: hidden;
+    }
+
+    .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .signed-card h3 { font-size: 16px; margin: 14px 0 4px; }
+    .signed-card p { color: var(--muted); margin: 0; font-size: 13px; }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      color: rgba(255,255,255,.8);
+    }
+
+    .file-label input { display: none; }
+
+    .front-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .front-form-grid textarea { grid-column: 1 / -1; }
+
+    .map-groups { display: grid; gap: 26px; }
+
+    .group {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 22px 70px rgba(0,0,0,.22);
+    }
+
+    .group-head {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(255,255,255,.13), rgba(255,255,255,.05));
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .group-id {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .group-logo {
+      width: 86px;
+      height: 86px;
+      border-radius: 24px;
+      background: #fff;
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 950;
+    }
+
+    .group-head h3 { margin: 0; font-size: 34px; letter-spacing: -1.5px; }
+    .front-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 20px; }
+
+    .front-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .front-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .front-card h4 { font-size: 24px; margin: 4px 0 0; letter-spacing: -.5px; }
+    .label { color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 800; }
+    .front-card p { color: rgba(255,255,255,.80); line-height: 1.5; }
+    .stage-pill { display: inline-flex; border: 1px solid rgba(251,191,36,.22); background: rgba(251,191,36,.10); color: #fde68a; border-radius: 14px; padding: 9px 11px; font-weight: 800; }
+    .pending { background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 18px; padding: 13px; color: rgba(255,255,255,.78); }
+
+    .preview { margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(0,0,0,.2); border: 1px solid var(--border); border-radius: 18px; }
+    .preview img { width: 60px; height: 60px; object-fit: contain; background: #fff; border-radius: 14px; padding: 8px; }
+
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar, .filterbox, .inline-form, .front-form-grid, .roadmap, .front-grid { grid-template-columns: 1fr; }
+      .signed-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar, .section-head, .group-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <img src="https://drive.google.com/uc?export=view&id=1zYebgtiF62LlyaGpQgLx8zA1eVdmErIX" alt="Banner institucional SISP">
+      <div class="hero-content">
+        <span class="pill">Sistema Integrado de Segurança Pública</span>
+        <h1>Dashboard Executivo SISP</h1>
+        <p class="subtitle">Plataforma de monitoramento institucional, governança de integrações e acompanhamento estratégico das frentes operacionais do SISP.</p>
+      </div>
+    </section>
+
+    <div class="topbar">
+      <div>
+        <span class="pill">Painel executivo • SISP</span>
+        <h2 class="section-title">Roadmap institucional</h2>
+        <p class="section-subtitle">Acompanhamento visual das tratativas, saneamento jurídico e avanço das integrações do SISP.</p>
+      </div>
+      <button class="btn" onclick="window.print()">Exportar relatório</button>
+    </div>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="toolbar">
+      <div class="filterbox">
+        <input id="busca" placeholder="Buscar órgão, município ou etapa..." oninput="renderRoadmap()">
+        <select id="filtroEtapa" onchange="renderRoadmap()"></select>
+      </div>
+
+      <form class="box" onsubmit="cadastrarParceiro(event)">
+        <div class="form-title">Cadastro de órgão/parceiro</div>
+        <div class="inline-form">
+          <input id="novoParceiro" placeholder="Nome do órgão ou município">
+          <select id="etapaCadastro"></select>
+          <button class="btn green" type="submit">Incluir</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="progress"><span id="progressBar"></span></div>
+    <section class="roadmap" id="roadmap"></section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Parcerias formalizadas</span>
+          <h2 class="section-title">Assinados</h2>
+        </div>
+        <span class="pill" id="assinadosCount"></span>
+      </div>
+
+      <form class="box" onsubmit="cadastrarAssinado(event)">
+        <div class="form-title">Cadastro de parceria assinada</div>
+        <div class="inline-form" style="grid-template-columns: 1fr 220px auto;">
+          <input id="novoAssinado" placeholder="Nome do órgão, município ou parceiro assinado">
+          <label class="file-label"><span id="fotoLabel">Adicionar foto/logo</span><input id="fotoAssinado" type="file" accept="image/*" onchange="carregarFotoAssinado(event)"></label>
+          <button class="btn green" type="submit">Cadastrar assinado</button>
+        </div>
+        <div id="fotoPreview"></div>
+      </form>
+
+      <div class="signed-grid" id="assinados"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="pill">Monitoramento operacional</span>
+          <h2 class="section-title">Mapa de frentes</h2>
+          <p class="section-subtitle">Painel executivo consolidado com as principais frentes de integração, estágio das tratativas e pendências estratégicas.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div class="stat"><strong id="qtdFrentes">0</strong><small>frentes monitoradas</small></div>
+          <div class="stat"><strong id="qtdParceirosMapa">0</strong><small>parceiros ativos</small></div>
+        </div>
+      </div>
+
+      <form class="box" onsubmit="salvarMapaFrente(event)">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="form-title" id="tituloFormMapa">Cadastrar nova frente</div>
+          </div>
+          <button type="button" class="btn ghost" id="cancelarEdicao" onclick="limparFormularioMapa()" style="display:none;">Cancelar edição</button>
+        </div>
+
+        <div class="front-form-grid">
+          <input id="mapaParceiro" placeholder="Parceiro">
+          <input id="mapaLogo" placeholder="Sigla. Ex.: DD">
+          <select id="mapaCor">
+            <option value="azul">Azul/Violeta</option>
+            <option value="vermelho">Vermelho/Escuro</option>
+            <option value="verde">Verde/Ciano</option>
+            <option value="ambar">Âmbar/Laranja</option>
+          </select>
+          <input id="mapaFrente" placeholder="Frente">
+          <input id="mapaEtapa" placeholder="Etapa">
+          <input id="mapaStatus" placeholder="Status" value="Em andamento">
+          <textarea id="mapaObjetivo" placeholder="Objetivo"></textarea>
+          <textarea id="mapaAcao" placeholder="Ação / Pendência"></textarea>
+        </div>
+
+        <button class="btn green" type="submit" style="margin-top:14px;" id="botaoSalvarMapa">Cadastrar no mapa</button>
+      </form>
+
+      <div class="map-groups" id="mapaFrentes"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "dashboard_sisp_html_v1";
+
+    const dadosPadrao = {
+      etapas: [
+        { id: 1, titulo: "Tratativas iniciais", cor: "c1", itens: ["Receita Federal", "Polícia Federal", "SEPM", "ISP", "SENASP", "CNJ", "ANTT", "Procon", "Queimados"] },
+        { id: 2, titulo: "Aprovado pelo SEC", cor: "c2", itens: ["São José do Vale do Rio Preto"] },
+        { id: 3, titulo: "SESP/ASSJUR e saneamento", cor: "c3", itens: ["Casimiro de Abreu", "Miracema", "Quissamã", "Arraial do Cabo", "Pinheiral", "Paty do Alferes"] },
+        { id: 4, titulo: "PRODERJ/ASSJUR", cor: "c4", itens: ["Varre-Sai", "São Pedro da Aldeia", "Valença", "Tanguá", "Nilópolis", "Cabo Frio"] },
+        { id: 5, titulo: "Inclusão da versão final", cor: "c5", itens: ["Documento final em consolidação"] },
+        { id: 6, titulo: "Assinatura", cor: "c6", itens: ["Aguardando assinatura institucional"] }
+      ],
+      assinados: [
+        { nome: "Correios", foto: "" },
+        { nome: "Disque Denúncia", foto: "" },
+        { nome: "Prefeitura de Maricá", foto: "" },
+        { nome: "Prefeitura de Volta Redonda", foto: "" },
+        { nome: "SEDEC", foto: "" },
+        { nome: "Gabriel", foto: "" }
+      ],
+      mapaFrentes: [
+        { parceiro: "Disque Denúncia (MovRio)", logo: "DD", cor: "vermelho", frentes: [
+          { frente: "DD Mulher", objetivo: "Classificação de risco das denúncias e encaminhamento às DEAMs e Patrulha Maria da Penha.", etapa: "B - Alinhamento técnico", status: "Em alinhamento", acao: "Aguardando retorno quanto à viabilidade de fornecimento via API." },
+          { frente: "Barricadas", objetivo: "Abastecimento do Escaneamento Territorial com dados oriundos de denúncias.", etapa: "B - Definição de escopo", status: "Dependência externa", acao: "Última cobrança realizada em 14/05." }
+        ]},
+        { parceiro: "Gabriel Tecnologia", logo: "GT", cor: "azul", frentes: [
+          { frente: "Tracking de veículos", objetivo: "Alertas de roubo, furto e clonagem de veículos.", etapa: "D - Padronização dos dados", status: "Aguardando endpoint", acao: "Aguardando disponibilização de endpoint para consumo pelo SISP." },
+          { frente: "Streaming de imagens", objetivo: "Cruzamento de imagens com BNMP e geração de alertas.", etapa: "A - Negociação estratégica", status: "Dependência estratégica", acao: "Liberação condicionada às entregas do tracking de veículos." }
+        ]},
+        { parceiro: "Prefeitura de Maricá", logo: "PM", cor: "verde", frentes: [
+          { frente: "Dados de Segurança Pública", objetivo: "Enriquecimento da base e cruzamento com BNMP.", etapa: "B - Definição de escopo", status: "Em análise", acao: "Definição dos conjuntos de dados disponíveis pelo município." },
+          { frente: "Câmeras", objetivo: "Alertas de roubo, furto e mandado de prisão.", etapa: "B - Alinhamento técnico", status: "Infraestrutura pendente", acao: "Aguardando definição do fluxo de disponibilização das imagens." }
+        ]}
+      ]
+    };
+
+    let estado = carregar();
+    let fotoAssinadoAtual = "";
+    let editandoMapa = null;
+
+    function slug(texto = "") {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function carregar() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(dadosPadrao);
+      } catch {
+        return structuredClone(dadosPadrao);
+      }
+    }
+
+    function salvar() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      renderTudo();
+    }
+
+    function renderStats() {
+      const total = estado.etapas.reduce((acc, e) => acc + e.itens.length, 0);
+      const maior = estado.etapas.reduce((a, b) => a.itens.length > b.itens.length ? a : b);
+      const progresso = Math.round(((estado.etapas[1].itens.length + estado.etapas[4].itens.length + estado.etapas[5].itens.length) / Math.max(total, 1)) * 100);
+
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><strong>${total}</strong><small>entes/órgãos monitorados</small></div>
+        <div class="stat"><strong>${progresso}%</strong><small>avanço estimado</small></div>
+        <div class="stat"><strong>${maior.itens.length}</strong><small>em ${maior.titulo}</small></div>
+        <div class="stat"><strong>6</strong><small>fases do fluxo</small></div>
+        <div class="stat" style="background:rgba(16,185,129,.14)"><strong>${estado.assinados.length}</strong><small>parcerias assinadas</small></div>
+      `;
+      document.getElementById("progressBar").style.width = progresso + "%";
+    }
+
+    function renderSelects() {
+      const filtro = document.getElementById("filtroEtapa");
+      const cadastro = document.getElementById("etapaCadastro");
+      filtro.innerHTML = `<option value="todas">Todas as etapas</option>` + estado.etapas.map(e => `<option value="${e.id}">${e.id} — ${e.titulo}</option>`).join("");
+      cadastro.innerHTML = estado.etapas.map(e => `<option value="${e.id}">Etapa ${e.id}</option>`).join("");
+    }
+
+    function renderRoadmap() {
+      const busca = slug(document.getElementById("busca").value);
+      const etapaAtiva = document.getElementById("filtroEtapa").value;
+      const filtradas = estado.etapas
+        .filter(e => etapaAtiva === "todas" || String(e.id) === etapaAtiva)
+        .map(e => ({ ...e, itens: e.itens.filter(item => slug(item).includes(busca)) }))
+        .filter(e => e.itens.length > 0);
+
+      document.getElementById("roadmap").innerHTML = filtradas.map((etapa, index) => `
+        <article class="stage" ondragover="permitirSoltar(event)" ondrop="soltarNaEtapa(event, ${etapa.id})">
+          <div class="stage-header ${etapa.cor}">
+            <div><small>Etapa ${etapa.id}</small><h3>${etapa.titulo}</h3></div>
+            <span class="badge">${index <= 1 ? "Concluído" : index === 2 ? "Em andamento" : "Atenção"}</span>
+          </div>
+          ${etapa.itens.map(item => `<div class="partner" draggable="true" ondragstart="iniciarArraste(event, '${encodeURIComponent(item)}')"><span>☰ ${item}</span><span>↗</span></div>`).join("")}
+        </article>
+      `).join("");
+    }
+
+    function iniciarArraste(event, nome) {
+      event.dataTransfer.setData("text/plain", decodeURIComponent(nome));
+    }
+
+    function permitirSoltar(event) { event.preventDefault(); }
+
+    function soltarNaEtapa(event, etapaDestino) {
+      event.preventDefault();
+      moverParceiro(event.dataTransfer.getData("text/plain"), etapaDestino);
+    }
+
+    function moverParceiro(nome, etapaDestino) {
+      const parceiro = nome.trim();
+      if (!parceiro) return;
+      estado.etapas = estado.etapas.map(etapa => {
+        const itens = etapa.itens.filter(item => slug(item) !== slug(parceiro));
+        return String(etapa.id) === String(etapaDestino) ? { ...etapa, itens: [...itens, parceiro] } : { ...etapa, itens };
+      });
+      salvar();
+    }
+
+    function cadastrarParceiro(event) {
+      event.preventDefault();
+      moverParceiro(document.getElementById("novoParceiro").value, document.getElementById("etapaCadastro").value);
+      document.getElementById("novoParceiro").value = "";
+    }
+
+    function carregarFotoAssinado(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        fotoAssinadoAtual = reader.result;
+        document.getElementById("fotoLabel").textContent = "Foto selecionada";
+        document.getElementById("fotoPreview").innerHTML = `<div class="preview"><img src="${fotoAssinadoAtual}"><div><strong>Prévia da imagem</strong><br><small>A imagem será exibida no card do assinado.</small></div></div>`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cadastrarAssinado(event) {
+      event.preventDefault();
+      const input = document.getElementById("novoAssinado");
+      const nome = input.value.trim();
+      if (!nome) return;
+      estado.assinados = [...estado.assinados.filter(a => slug(a.nome) !== slug(nome)), { nome, foto: fotoAssinadoAtual }];
+      estado.etapas = estado.etapas.map(e => ({ ...e, itens: e.itens.filter(item => slug(item) !== slug(nome)) }));
+      input.value = "";
+      fotoAssinadoAtual = "";
+      document.getElementById("fotoLabel").textContent = "Adicionar foto/logo";
+      document.getElementById("fotoPreview").innerHTML = "";
+      salvar();
+    }
+
+    function renderAssinados() {
+      document.getElementById("assinadosCount").textContent = `${estado.assinados.length} integrações formalizadas`;
+      document.getElementById("assinados").innerHTML = estado.assinados.map(a => `
+        <div class="signed-card">
+          <div class="logo-box">${a.foto ? `<img src="${a.foto}" alt="${a.nome}">` : a.nome}</div>
+          <h3>${a.nome}</h3>
+          <p>Convênio e integração ativa</p>
+        </div>
+      `).join("");
+    }
+
+    function salvarMapaFrente(event) {
+      event.preventDefault();
+      const parceiro = document.getElementById("mapaParceiro").value.trim();
+      const frente = document.getElementById("mapaFrente").value.trim();
+      if (!parceiro || !frente) return;
+
+      const novaFrente = {
+        frente,
+        objetivo: document.getElementById("mapaObjetivo").value.trim(),
+        etapa: document.getElementById("mapaEtapa").value.trim(),
+        status: document.getElementById("mapaStatus").value.trim() || "Em andamento",
+        acao: document.getElementById("mapaAcao").value.trim()
+      };
+
+      let lista = estado.mapaFrentes;
+      if (editandoMapa) {
+        lista = lista.map(grupo => ({
+          ...grupo,
+          frentes: grupo.frentes.filter((_, idx) => !(grupo.parceiro === editandoMapa.parceiro && idx === editandoMapa.frenteIndex))
+        })).filter(grupo => grupo.frentes.length > 0);
+      }
+
+      const indice = lista.findIndex(g => slug(g.parceiro) === slug(parceiro));
+      if (indice >= 0) {
+        lista[indice].logo = document.getElementById("mapaLogo").value.trim() || lista[indice].logo;
+        lista[indice].cor = document.getElementById("mapaCor").value;
+        lista[indice].frentes.push(novaFrente);
+      } else {
+        lista.push({
+          parceiro,
+          logo: document.getElementById("mapaLogo").value.trim() || parceiro.slice(0, 2).toUpperCase(),
+          cor: document.getElementById("mapaCor").value,
+          frentes: [novaFrente]
+        });
+      }
+
+      estado.mapaFrentes = lista;
+      limparFormularioMapa();
+      salvar();
+    }
+
+    function editarMapaFrente(parceiro, frenteIndex) {
+      const grupo = estado.mapaFrentes.find(g => g.parceiro === parceiro);
+      const frente = grupo.frentes[frenteIndex];
+      document.getElementById("mapaParceiro").value = grupo.parceiro;
+      document.getElementById("mapaLogo").value = grupo.logo;
+      document.getElementById("mapaCor").value = grupo.cor;
+      document.getElementById("mapaFrente").value = frente.frente;
+      document.getElementById("mapaEtapa").value = frente.etapa;
+      document.getElementById("mapaStatus").value = frente.status;
+      document.getElementById("mapaObjetivo").value = frente.objetivo;
+      document.getElementById("mapaAcao").value = frente.acao;
+      editandoMapa = { parceiro, frenteIndex };
+      document.getElementById("tituloFormMapa").textContent = "Editar frente";
+      document.getElementById("botaoSalvarMapa").textContent = "Salvar alterações";
+      document.getElementById("cancelarEdicao").style.display = "inline-flex";
+      window.scrollTo({ top: document.getElementById("tituloFormMapa").offsetTop - 120, behavior: "smooth" });
+    }
+
+    function limparFormularioMapa() {
+      ["mapaParceiro", "mapaLogo", "mapaFrente", "mapaEtapa", "mapaObjetivo", "mapaAcao"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("mapaStatus").value = "Em andamento";
+      document.getElementById("mapaCor").value = "azul";
+      editandoMapa = null;
+      document.getElementById("tituloFormMapa").textContent = "Cadastrar nova frente";
+      document.getElementById("botaoSalvarMapa").textContent = "Cadastrar no mapa";
+      document.getElementById("cancelarEdicao").style.display = "none";
+    }
+
+    function renderMapaFrentes() {
+      const qtd = estado.mapaFrentes.reduce((acc, g) => acc + g.frentes.length, 0);
+      document.getElementById("qtdFrentes").textContent = qtd;
+      document.getElementById("qtdParceirosMapa").textContent = estado.mapaFrentes.length;
+
+      document.getElementById("mapaFrentes").innerHTML = estado.mapaFrentes.map(grupo => `
+        <article class="group">
+          <div class="group-head">
+            <div class="group-id">
+              <div class="group-logo">${grupo.logo}</div>
+              <div><span class="label">Parceiro estratégico</span><h3>${grupo.parceiro}</h3></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="pill">${grupo.frentes.length} frentes ativas</span>
+              <span class="pill">Monitoramento contínuo</span>
+            </div>
+          </div>
+          <div class="front-grid">
+            ${grupo.frentes.map((f, idx) => `
+              <div class="front-card">
+                <div class="front-card-top">
+                  <div><span class="label">Frente</span><h4>${f.frente}</h4></div>
+                  <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                    <span class="badge">${f.status}</span>
+                    <button class="btn ghost" style="padding:7px 10px; font-size:12px;" onclick="editarMapaFrente('${grupo.parceiro.replace(/'/g, "\\'")}', ${idx})">Editar</button>
+                  </div>
+                </div>
+                <span class="label">Objetivo</span><p>${f.objetivo}</p>
+                <span class="label">Etapa</span><br><div class="stage-pill">${f.etapa}</div><br><br>
+                <span class="label">Ação / Pendência</span><div class="pending">${f.acao}</div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTudo() {
+      renderSelects();
+      renderStats();
+      renderRoadmap();
+      renderAssinados();
+      renderMapaFrentes();
+    }
+
+    renderTudo();
+  </script>
+</body>
+</html>
